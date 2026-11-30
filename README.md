@@ -1,0 +1,32 @@
+# 两值 Santa Claus 问题的精确整数间隙
+
+**Exact Integrality Gaps for Two-Value Santa Claus · Max–Min Fair Allocation · Lean 4**
+
+张晨阳。本文研究限制型最大最小公平分配（restricted max–min fair allocation）的配置线性规划（configuration LP）。每件不可分物品的价值为 \(1\) 或 \(\varepsilon\)，各人的领取资格可任意不同。
+
+| 参数 | 保证每人的整数所得 | 最大整数间隙 |
+| --- | --- | --- |
+| $\varepsilon=1/3,\ T^*=1$ | $2/3$ | $3/2$ |
+| $\varepsilon/T^*=1/6$ | $T^*/2$ | $2$ |
+
+第一条回答 Haxell 和 Szabó 提出的反例存在性问题。第二条用四件覆盖与末态冲突图的同调估计证明临界参数的上界。两个紧例的构造归属和证明详见论文。[Haxell–Szabó](https://link.springer.com/article/10.1007/s00493-025-00141-7) · [Boehmer–Huang](https://arxiv.org/abs/2611.15392v1) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf)
+
+## 论文
+
+[论文 PDF](paper/santa-claus-two-values.pdf) · [LaTeX 源码](paper/santa-claus-two-values.tex)
+
+## Lean 4 复核
+
+- [`TwoValueSanta.santaClaus_twoThirds`](WeightedPairingTheorem.lean) 从原配置 LP 可行性推出价值至少为 $2/3$ 的整数分配。编码将物品价值和阈值同乘三。
+- [`SixthSanta.santaClaus_half`](SixthMain.lean) 从原配置 LP 可行性及 $T=6\varepsilon$ 推出价值至少为 $T/2$ 的整数分配，包含 $T>2$ 的分支。
+
+两条上界均通过内核重放。等号实例在论文中验证。使用 Elan 管理 Lean，在此仓库根目录运行以下命令。`lean-toolchain` 与 `lake-manifest.json` 固定了工具链和依赖版本。
+
+```sh
+lake exe cache get
+lake build
+lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --two-value
+lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --sixth
+```
+
+[复核记录](VERIFICATION.md)列出两个入口重放的声明和依赖规模。审计得到的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。

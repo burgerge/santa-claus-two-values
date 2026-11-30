@@ -1,0 +1,188 @@
+name = "santa_two"
+defaultTargets = ["SantaClausChecks", "SixthLeanChecks", "PhysicalLinksChecks"]
+moreLeanArgs = ["-j", "2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "TwoLargeCore"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PhysicalLinks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TripleContraction"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PairingComplex"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PhysicalLinksChecks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaClausConfiguration"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "ColorAllocation"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PairingBoundBridge"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PairingAttachment"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightedPairingInduction"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightedPairingLow"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightedPairingDouble"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightedPairingOptimize"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightedPairingTheorem"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AugmentedChainExactness"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FiniteFaceChains"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FaceChainMaps"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "ColorfulChainHall"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FaceChainAttachment"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PairingScores"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TwoValueLinks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TwoLayerCharges"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RegularPairing"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PairingTypes"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PackingExtreme"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PackingOptimum"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaClausChecks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthConfiguration"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthCharge"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthFourItems"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthQuadratic"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealFaceChains"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealFaceAdjoint"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealFaceSupport"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealEdgeAttachment"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealConflictEnergy"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealMeshulam"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealWeightedFilling"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealColorProjection"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealColorfulHall"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealConflictState"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthThin"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthHighTarget"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthMain"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SixthLeanChecks"
+moreLeanArgs = ["-DwarningAsError=true"]
