@@ -1,6 +1,6 @@
-# 两值 Santa Claus 问题的精确整数间隙
+# Two-Value Santa Claus Problem — Exact Configuration LP Integrality Gaps
 
-**Exact Integrality Gaps for Two-Value Santa Claus · Max–Min Fair Allocation · Lean 4**
+**两值 Santa Claus 问题的精确整数间隙 · 最大最小公平分配 · Lean 4**
 
 张晨阳。本文研究限制型最大最小公平分配（restricted max–min fair allocation）的配置线性规划（configuration LP）。每件不可分物品的价值为 \(1\) 或 \(\varepsilon\)，各人的领取资格可任意不同。
 
