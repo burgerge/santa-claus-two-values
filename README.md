@@ -1,36 +1,55 @@
-# Two-Value Santa Claus — Exact Configuration LP Gap 2 and Five-to-Three Rounding
+# Santa Claus Configuration LP in Lean 4 — Two-Value Gap 2, Five-Item Gap 5/3, and Multivalue Interval Rounding
 
 English · [简体中文](README.zh-CN.md)
 
 张晨阳
 
-**Worst-case configuration LP integrality gap $`2`$ for the full restricted two-value model.** Each indivisible item has a common positive value of $`1`$ or $`\varepsilon`$ for the players who accept it. For every $`0<\varepsilon\le1`$, feasibility at target $`T`$ guarantees a disjoint allocation worth at least $`T/2`$ to every player. The written proof uses Feige's companion groups for sharpness. The Lean proof includes a tight four-player instance. [Full proof](paper/two-value-configuration-lp-gap-2.md) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=5)
+This project studies the restricted Santa Claus problem, also called restricted max–min fair allocation. Each indivisible item has a common value for every player who accepts it. Different players can accept different items. The configuration LP assigns fractional weight to acceptable bundles, with total weight at least one per player and capacity one per item. An integer allocation assigns disjoint bundles of original items. The integrality gap compares the configuration LP optimum with the best integer minimum value.
 
-**中文概览。** 全两值模型的最坏配置 LP 整数间隙恰为 2。五取三情形的精确间隙为 5/3。[中文介绍](README.zh-CN.md)
+## Main results
 
-## Results and verification
+| Scope | Result | Lean entry point |
+| --- | --- | --- |
+| All restricted two-value instances with values $`1`$ and $`\varepsilon`$, for $`0<\varepsilon\le1`$ | Exact worst-case configuration LP gap **2** | [`two_value_exact_gap`](SantaTwoValueGap.lean) |
+| Five-item parameter $`\varepsilon=1/5`$ with LP optimum $`T^*=1`$ | Exact worst-case configuration LP gap **5/3** | [`five_exact_gap`](SantaFiveSharp.lean) |
+| Arbitrary number of positive values under the interval condition below | At least **half of every feasible target** for every player | [`half_of_small_interval`](SantaMultivalueInterval.lean) |
 
-| Result | Verification |
-| --- | --- |
-| Exact worst-case gap $`2`$ over the full two-value model | [Lean exact gap](SantaTwoValueGap.lean), including both the uniform bound and a tight instance |
-| With small-item value $`1/5`$ and a feasible target of $`1`$, every player can receive a large item or three small items. The gap is $`5/3`$ on instances with LP optimum $`1`$. | [Lean five-to-three theorem](SantaQuotaConfiguration.lean). The matching lower bound for the fixed five-item parameter is given in the written proof. |
-| A $`T/2`$ guarantee for a class of instances with arbitrarily many item values in the specified interval | Written corollary |
-| With small-item value $`1/3`$, feasibility at $`1`$ guarantees an integral value of $`2/3`$ | Lean upper bound [`TwoValueSanta.santaClaus_twoThirds`](WeightedPairingTheorem.lean). The tight gap $`3/2`$ follows from the example in the paper. |
-| With $`\varepsilon/T=1/6`$, feasibility at $`T`$ guarantees an integral value of $`T/2`$ | Lean upper bound [`SixthSanta.santaClaus_half`](SixthMain.lean). The tight gap $`2`$ follows from the example in the paper. |
+### All two-value instances — gap 2
 
-## Proof ideas
+For a feasible target $`T>0`$, the result produces an allocation worth at least $`T/2`$ to each player. When $`T\le2`$, let $`r=\lceil T/(2\varepsilon)\rceil`$. Pure-small configurations contain at least $`2r-1`$ items. Represent each large item by a group of $`2r-1`$ dedicated symbols. Two disjoint quotas of size $`r`$ cannot both fit in that group, so choosing a quota from the group redeems one original large item. When $`T\ge2`$, a single Hall matching rounds down both the fractional large-item count and the total item count, losing at most one unit of value. A four-player instance with item values $`1`$ and $`1/2`$ has fractional optimum $`1`$ and integer optimum $`1/2`$. [Upper bound and tight instance](SantaTwoValueGap.lean) · [Additive rounding](SantaTwoValueAdditive.lean)
 
-The full-parameter proof turns fractional configurations into weighted lists, with a color for each player. A Hall complex records which lists can receive disjoint quotas. Greedy matching bases, taken in one common item order, are nested. A Hall deficit cut then supports a projection estimate for each item. Summing these estimates gives the homology vanishing needed to select one list per color. For $`T\le2`$ this yields disjoint quotas of $`r`$ items from lists of size $`2r-1`$, with a symbol group representing each indivisible large item. For $`T\ge2`$ the Lean proof rounds total and large-item counts by one Hall matching. [Item-wise projection](RealItemProjection.lean) · [Full proof](paper/two-value-configuration-lp-gap-2.md)
+### Five-item parameter — five-to-three and gap 5/3
 
-The earlier special-parameter proofs use weighted pairings at $`1/3`$, and a four-item covering argument with a residual homology bound at $`1/6`$. The sharp examples and their provenance are given in the paper. [Special-parameter paper](paper/santa-claus-two-values.pdf) · [LaTeX source](paper/santa-claus-two-values.tex) · [Haxell–Szabó](https://link.springer.com/article/10.1007/s00493-025-00141-7) · [Boehmer–Huang](https://arxiv.org/abs/2611.15392v1)
+When small items are worth $`1/5`$ and the configuration LP is feasible at $`1`$, every player can receive one acceptable large item or three acceptable small items. The result applies to any finite number of players and any deficiency in the matching of large items. [Five-to-three theorem](SantaQuotaConfiguration.lean)
 
-## Reproduce the checks
+The tight example formalizes Feige's companion-group construction for five items. A central group and five companion groups have five players and four shared large items each. There are **30 players and 74 items**. Every player places weight $`1/5`$ on each of four acceptable large-item singletons and on one five-item small bundle. Each item occurs in at most five of these configurations. A target above $`1`$ would require a large item in every positive-weight bundle. The bundles would need at least 30 units of capacity from only 24 large items. For an allocation strictly above $`3/5`$, some player in the central group and some player in the corresponding companion group would each need at least four small items. Their two lists together contain only six. These certificates give fractional optimum $`1`$ and integer optimum $`3/5`$. [Tight instance and exact gap](SantaFiveSharp.lean) · [Feige's construction](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=4)
 
-Run the following from the repository root with the pinned Lean and Mathlib versions. The `--projection-gap` entry replays the item-wise projection, five-to-three theorem, and exact gap. The other entries replay the two special-parameter upper bounds. All use the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. [Verification record](VERIFICATION.md)
+### Multiple values — half-target guarantee under an interval condition
+
+Let $`T>0`$ be feasible and fix an integer $`r\ge2`$. Every item with value below $`T/2`$ must lie in this interval.
+
+```math
+\left[\frac{T}{2r},\,\frac{T}{2r-2}\right).
+```
+
+Items worth at least $`T/2`$ act as large items. A qualifying bundle containing only smaller items needs at least $`2r-1`$ items by the strict upper endpoint. Taking any $`r`$ of them suffices by the inclusive lower endpoint. The proof uses the same quotas and returns to the original item values and eligibility. For example, at $`T=1`$ and $`r=2`$ the values $`1/4`$, $`1/3`$ and $`5/12`$ can coexist as small items. An item valued exactly $`1/2`$ meets the target guarantee on its own. [Multivalue theorem](SantaMultivalueInterval.lean) · [Boundary example](SantaExtensionsChecks.lean)
+
+## Shared proof mechanism
+
+The low-target results normalize fractional bundle weights and assign each list a color corresponding to its player. The Hall complex records which collections of lists admit disjoint quotas. A common item order gives nested greedy matching bases. A Hall deficit cut controls each coordinate of the item-wise projection. Summing these estimates forces the homology vanishing needed to find a face containing every color. The matching of symbols in that face then gives disjoint original bundles. [Item-wise projection](RealItemProjection.lean) · [Colorful quotas](QuotaHallColor.lean) · [Written proof](paper/two-value-configuration-lp-gap-2.md)
+
+## Earlier special parameters
+
+The earlier special-parameter proofs give value $`2/3`$ at $`\varepsilon=1/3,\ T=1`$ and value $`T/2`$ at $`\varepsilon/T=1/6`$. They use weighted pairings and a four-item covering argument with a residual homology bound, respectively. [One-third theorem](WeightedPairingTheorem.lean) · [One-sixth theorem](SixthMain.lean) · [Special-parameter paper](paper/santa-claus-two-values.pdf)
+
+## Reproduce the kernel checks
+
+Run these commands from the repository root with the pinned Lean and Mathlib versions. The kernel audit checks the transitive dependencies and declaration types against a fresh kernel environment. The proof dependencies use `propext`, `Classical.choice` and `Quot.sound`. [Audit record](VERIFICATION.md)
 
 ~~~sh
 lake exe cache get
 lake build
+lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --five-multivalue
 lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --projection-gap
 lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --two-value
 lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --sixth

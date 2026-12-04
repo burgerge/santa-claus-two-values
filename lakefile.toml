@@ -1,5 +1,5 @@
 name = "santa_two"
-defaultTargets = ["SantaClausChecks", "SixthLeanChecks", "PhysicalLinksChecks", "SantaTwoValueGapChecks"]
+defaultTargets = ["SantaClausChecks", "SixthLeanChecks", "PhysicalLinksChecks", "SantaTwoValueGapChecks", "SantaExtensionsChecks"]
 moreLeanArgs = ["-j", "2"]
 
 [[require]]
@@ -233,4 +233,16 @@ moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "RealItemProjection"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaFiveSharp"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaMultivalueInterval"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaExtensionsChecks"
 moreLeanArgs = ["-DwarningAsError=true"]

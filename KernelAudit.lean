@@ -76,9 +76,14 @@ unsafe def main (args : List String) : IO Unit := do
   let (modules, roots) ← match args with
     | [] => pure (#[{module := `TwoLargeCore}], originalRoots)
     | ["--two-value"] => pure (#[{module := `SantaClausChecks}], formalRoots)
+    | ["--five-multivalue"] => pure (#[{module := `SantaExtensionsChecks}], [
+        `SixthSanta.five_value_three_fifths,
+        `SixthSanta.TightFive.feasible_one, `SixthSanta.TightFive.no_fractional_above_one,
+        `SixthSanta.TightFive.attains_three_fifths, `SixthSanta.TightFive.no_more_than_three_fifths,
+        `SixthSanta.five_exact_gap, `RestrictedSanta.half_of_small_interval])
     | ["--projection-gap"] => pure (#[{module := `SantaTwoValueGapChecks}], projectionRoots)
     | ["--sixth"] | ["--sixth-stage"] => pure (#[{module := `SixthLeanChecks}], sixthRoots)
-    | _ => throw <| IO.userError "用法为 KernelAudit，可加 --two-value、--sixth 或 --projection-gap"
+    | _ => throw <| IO.userError "用法为 KernelAudit，可加 --two-value、--sixth、--projection-gap 或 --five-multivalue"
   withImportModules modules {} fun env => do
     let decls ← closure env roots
     IO.println s!"内核重放传递依赖常量数 {decls.size}"

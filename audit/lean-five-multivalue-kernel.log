@@ -1,0 +1,9 @@
+内核重放传递依赖常量数 28341
+内核接受 SixthSanta.five_value_three_fifths
+内核接受 SixthSanta.TightFive.feasible_one
+内核接受 SixthSanta.TightFive.no_fractional_above_one
+内核接受 SixthSanta.TightFive.attains_three_fifths
+内核接受 SixthSanta.TightFive.no_more_than_three_fifths
+内核接受 SixthSanta.five_exact_gap
+内核接受 RestrictedSanta.half_of_small_interval
+实际依赖的公理 [propext, Classical.choice, Quot.sound]
