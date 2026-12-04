@@ -2,6 +2,8 @@
 
 English · [简体中文](README.zh-CN.md)
 
+张晨阳
+
 **Worst-case configuration LP integrality gap $`2`$ for the full restricted two-value model.** Each indivisible item has a common positive value of $`1`$ or $`\varepsilon`$ for the players who accept it. For every $`0<\varepsilon\le1`$, feasibility at target $`T`$ guarantees a disjoint allocation worth at least $`T/2`$ to every player. The lower bound uses Feige's companion-group construction. [Full proof](paper/two-value-configuration-lp-gap-2.md) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=5)
 
 **中文概览。** 全两值模型的最坏配置 LP 整数间隙恰为 2。五取三情形的精确间隙为 5/3。[中文介绍](README.zh-CN.md)

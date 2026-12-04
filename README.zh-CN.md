@@ -2,6 +2,8 @@
 
 [English](README.md) · 简体中文
 
+张晨阳
+
 **主结果。** 在受限两值模型里，每件不可分物品对接受它的人有相同价值，物品价值为 $`1`$ 或 $`\varepsilon`$。对任意 $`0<\varepsilon\le1`$，配置 LP 在 $`T`$ 可行就能给每个人分到至少 $`T/2`$ 的价值。Feige 的伴随组构造达到间隙 2。 [完整证明](paper/two-value-configuration-lp-gap-2.md) · [Feige 原文](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=5)
 
 ## 成果与验证状态
