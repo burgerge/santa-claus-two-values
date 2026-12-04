@@ -1,42 +1,35 @@
-# Two-Value Santa Claus Problem — Exact Configuration LP Integrality Gaps
+# Two-Value Santa Claus — Exact Configuration LP Gap 2 and Five-to-Three Rounding
 
-**两值 Santa Claus 问题的精确整数间隙 · 最大最小公平分配 · Lean 4**
+English · [简体中文](README.zh-CN.md)
 
-张晨阳。本文研究限制型最大最小公平分配（restricted max–min fair allocation）的配置线性规划（configuration LP）。每件不可分物品的价值为 \(1\) 或 \(\varepsilon\)，各人的领取资格可任意不同。
+**Worst-case configuration LP integrality gap $`2`$ for the full restricted two-value model.** Each indivisible item has a common positive value of $`1`$ or $`\varepsilon`$ for the players who accept it. For every $`0<\varepsilon\le1`$, feasibility at target $`T`$ guarantees a disjoint allocation worth at least $`T/2`$ to every player. The lower bound uses Feige's companion-group construction. [Full proof](paper/two-value-configuration-lp-gap-2.md) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=5)
 
-## 全参数定理 · Exact Configuration LP Integrality Gap of 2
+**中文概览。** 全两值模型的最坏配置 LP 整数间隙恰为 2。五取三情形的精确间隙为 5/3。[中文介绍](README.zh-CN.md)
 
-**对所有 $0<\varepsilon\le1$，受限两值 Santa Claus 问题的配置 LP 最坏整数间隙恰为 $2$。** 证明从原配置 LP 的可行目标 $T$ 出发，给出所有玩家同时获得至少 $T/2$ 的整数分配。
+## Results and verification
 
-在 $\varepsilon=1/5,\ T^*=1$ 时，得到精确间隙 $5/3$。从目标 $1$ 的 LP 可行性出发，每位玩家可领取一件合资格大件或三件合资格小件。论文还给出一个允许任意多档价值的区间推论。紧例沿用 Feige 的伴随组。 [完整数学证明](paper/two-value-configuration-lp-gap-2.md) · [精确复算](VERIFICATION.md#全参数间隙二的数学复核)
+| Result | Verification |
+| --- | --- |
+| Exact worst-case gap $`2`$ over the full two-value model | Written proof and exact rational regression tests |
+| With small-item value $`1/5`$ and a feasible target of $`1`$, every player can receive a large item or three small items. The gap is $`5/3`$ on instances with LP optimum $`1`$. | Written proof and exact rational regression tests |
+| A $`T/2`$ guarantee for a class of instances with arbitrarily many item values in the specified interval | Written corollary |
+| With small-item value $`1/3`$, feasibility at $`1`$ guarantees an integral value of $`2/3`$ | Lean upper bound [`TwoValueSanta.santaClaus_twoThirds`](WeightedPairingTheorem.lean). The tight gap $`3/2`$ follows from the example in the paper. |
+| With $`\varepsilon/T=1/6`$, feasibility at $`T`$ guarantees an integral value of $`T/2`$ | Lean upper bound [`SixthSanta.santaClaus_half`](SixthMain.lean). The tight gap $`2`$ follows from the example in the paper. |
 
-全参数、五取三和多值区间结果的公开材料为纸笔证明与有理数回归测试。下面的 Lean 4 内核审计覆盖已形式化的两个特殊参数。
+## Proof ideas
 
-## 已形式化的特殊参数
+The full-parameter proof turns fractional configurations into weighted lists, with a color for each player. A Hall complex records which lists can receive disjoint quotas. Greedy matching bases, taken in one common item order, are nested. A Hall deficit cut then supports a projection estimate for each item. Summing these estimates gives the homology vanishing needed to select one list per color. For $`T\le2`$ this yields disjoint quotas of $`r`$ items from lists of size $`2r-1`$, with a symbol group representing each indivisible large item. For $`T\ge2`$ additive assignment rounding gives the bound. [Full proof](paper/two-value-configuration-lp-gap-2.md)
 
-| 参数 | 保证每人的整数所得 | 最大整数间隙 |
-| --- | --- | --- |
-| $\varepsilon=1/3,\ T^*=1$ | $2/3$ | $3/2$ |
-| $\varepsilon/T^*=1/6$ | $T^*/2$ | $2$ |
+The two Lean proofs use weighted pairings at $`1/3`$, and a four-item covering argument with a residual homology bound at $`1/6`$. The sharp examples and their provenance are given in the paper. [Special-parameter paper](paper/santa-claus-two-values.pdf) · [LaTeX source](paper/santa-claus-two-values.tex) · [Haxell–Szabó](https://link.springer.com/article/10.1007/s00493-025-00141-7) · [Boehmer–Huang](https://arxiv.org/abs/2611.15392v1)
 
-第一条回答 Haxell 和 Szabó 提出的反例存在性问题。第二条用四件覆盖与末态冲突图的同调估计证明临界参数的上界。两个紧例的构造归属和证明详见论文。[Haxell–Szabó](https://link.springer.com/article/10.1007/s00493-025-00141-7) · [Boehmer–Huang](https://arxiv.org/abs/2611.15392v1) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf)
+## Reproduce the checks
 
-## 论文
+Run the following from the repository root with the pinned Lean and Mathlib versions. The two audit entry points replay the special-parameter upper bounds. Both use the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. [Verification record](VERIFICATION.md)
 
-[论文 PDF](paper/santa-claus-two-values.pdf) · [LaTeX 源码](paper/santa-claus-two-values.tex)
-
-## Lean 4 复核
-
-- [`TwoValueSanta.santaClaus_twoThirds`](WeightedPairingTheorem.lean) 从原配置 LP 可行性推出价值至少为 $2/3$ 的整数分配。编码将物品价值和阈值同乘三。
-- [`SixthSanta.santaClaus_half`](SixthMain.lean) 从原配置 LP 可行性及 $T=6\varepsilon$ 推出价值至少为 $T/2$ 的整数分配，包含 $T>2$ 的分支。
-
-两条上界均通过内核重放。等号实例在论文中验证。使用 Elan 管理 Lean，在此仓库根目录运行以下命令。`lean-toolchain` 与 `lake-manifest.json` 固定了工具链和依赖版本。
-
-```sh
+~~~sh
 lake exe cache get
 lake build
 lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --two-value
 lake env lean --trust=0 -DwarningAsError=true --run KernelAudit.lean --sixth
-```
-
-[复核记录](VERIFICATION.md)列出两个入口重放的声明和依赖规模。审计得到的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
+python -m unittest discover -s audit -p "test_santa_*.py" -v
+~~~
