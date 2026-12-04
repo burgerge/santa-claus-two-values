@@ -4,6 +4,16 @@
 
 张晨阳。本文研究限制型最大最小公平分配（restricted max–min fair allocation）的配置线性规划（configuration LP）。每件不可分物品的价值为 \(1\) 或 \(\varepsilon\)，各人的领取资格可任意不同。
 
+## 全参数定理 · Exact Configuration LP Integrality Gap of 2
+
+**对所有 $0<\varepsilon\le1$，受限两值 Santa Claus 问题的配置 LP 最坏整数间隙恰为 $2$。** 证明从原配置 LP 的可行目标 $T$ 出发，给出所有玩家同时获得至少 $T/2$ 的整数分配。
+
+在 $\varepsilon=1/5,\ T^*=1$ 时，得到精确间隙 $5/3$。从目标 $1$ 的 LP 可行性出发，每位玩家可领取一件合资格大件或三件合资格小件。论文还给出一个允许任意多档价值的区间推论。紧例沿用 Feige 的伴随组。 [完整数学证明](paper/two-value-configuration-lp-gap-2.md) · [精确复算](VERIFICATION.md#全参数间隙二的数学复核)
+
+全参数、五取三和多值区间结果的公开材料为纸笔证明与有理数回归测试。下面的 Lean 4 内核审计覆盖已形式化的两个特殊参数。
+
+## 已形式化的特殊参数
+
 | 参数 | 保证每人的整数所得 | 最大整数间隙 |
 | --- | --- | --- |
 | $\varepsilon=1/3,\ T^*=1$ | $2/3$ | $3/2$ |
