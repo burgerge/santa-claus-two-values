@@ -1,0 +1,19 @@
+内核重放传递依赖常量数 28458
+内核接受 RealFaceChains.item_projection
+内核接受 RealFaceChains.projection_mass_bound
+内核接受 RealFaceChains.fills_from_item_carrier
+内核接受 QuotaHall.rank_mix
+内核接受 QuotaHall.basis_mono_slots
+内核接受 QuotaHall.face_itemCarrier
+内核接受 QuotaHall.distribute_color_quotas
+内核接受 SixthSanta.quota_from_configurations
+内核接受 SixthSanta.five_take_three
+内核接受 SixthSanta.half_at_most_two
+内核接受 SixthSanta.additive_rounding
+内核接受 SixthSanta.two_value_half
+内核接受 SixthSanta.TightTwoValue.feasible_one
+内核接受 SixthSanta.TightTwoValue.attains_half
+内核接受 SixthSanta.TightTwoValue.no_fractional_above_one
+内核接受 SixthSanta.TightTwoValue.no_more_than_half
+内核接受 SixthSanta.two_value_exact_gap
+实际依赖的公理 [propext, Classical.choice, Quot.sound]

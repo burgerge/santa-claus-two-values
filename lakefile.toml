@@ -1,5 +1,5 @@
 name = "santa_two"
-defaultTargets = ["SantaClausChecks", "SixthLeanChecks", "PhysicalLinksChecks"]
+defaultTargets = ["SantaClausChecks", "SixthLeanChecks", "PhysicalLinksChecks", "SantaTwoValueGapChecks"]
 moreLeanArgs = ["-j", "2"]
 
 [[require]]
@@ -185,4 +185,52 @@ moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "SixthLeanChecks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaTwoValueGapChecks"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaTwoValueGap"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaQuotaConfiguration"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaTwoValueAdditive"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaQuotaSymbols"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SantaEightHighTarget"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "QuotaHallColor"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "QuotaHallComplex"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "QuotaHallBasis"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealItemFilling"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "QuotaHallRank"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RealItemProjection"
 moreLeanArgs = ["-DwarningAsError=true"]

@@ -6,6 +6,7 @@
 | --- | ---: | ---: |
 | `--two-value` | 30 | 24,080 |
 | `--sixth` | 35 | 28,323 |
+| `--projection-gap` | 17 | 28,458 |
 
 实际公理依赖均为 `propext`、`Classical.choice`、`Quot.sound`。复跑命令见 README。三分之一的配置编码以三为目标，整数阈值为二。六分之一定理使用原实数价值、原物品资格和相互不交的整数领取。两个等号实例的证明见论文。
 
@@ -20,7 +21,9 @@
 | 紧例 | 复核 Feige 伴随组的原 LP 可行性、最优分数目标与整数障碍。全参数取偶数配置，五取三使用五件配置。 |
 | 文献 | 核对 Feige、Chan–Tang–Wu、Haxell–Szabó 和 Boehmer–Huang 的定理与模型。公开检索范围内未见同一全参数上界。 |
 
-全参数结论采用[纸笔证明](paper/two-value-configuration-lp-gap-2.md)。下列测试使用 Python 标准库，覆盖原物品容量、参数端点、嵌套贪心基、Hall 缺额割及有理 Gram 矩阵。测试验证具体证书，全称结论由该文稿证明。上节的 Lean 审计针对仓库中已有的两个特殊参数。
+全参数入口重放[逐物品投影不等式](RealItemProjection.lean)、[全色配额抽取](QuotaHallColor.lean)、[原配置 LP 的五取三](SantaQuotaConfiguration.lean)和[精确间隙定理](SantaTwoValueGap.lean)。四人紧例的配置 LP 最优值为 1，整数最优值为 1/2。测试入口覆盖嵌套贪心基、五取三、目标 2 的端点及大目标分支。 [内核重放日志](audit/lean-projection-kernel.log) · [Lean 集成测试](SantaTwoValueGapChecks.lean)
+
+纸笔稿给出相同的投影结构，并说明五取三的 5/3 紧例和多值区间推论。下列 Python 测试用精确有理数复算小规模证书。 [论文](paper/two-value-configuration-lp-gap-2.md)
 
 ```sh
 python -m unittest discover -s audit -p "test_santa_*.py" -v

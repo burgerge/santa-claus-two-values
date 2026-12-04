@@ -64,11 +64,21 @@ unsafe def main (args : List String) : IO Unit := do
     `RealFaceChains.ConflictState.clearBuckets, `SixthSanta.thinFills,
     `SixthSanta.allocationFromMenus, `SixthSanta.santaClaus_half_aboveTwo,
     `SixthSanta.santaClaus_half_atMostTwo, `SixthSanta.santaClaus_half]
+  let projectionRoots := [
+    `RealFaceChains.item_projection, `RealFaceChains.projection_mass_bound,
+    `RealFaceChains.fills_from_item_carrier, `QuotaHall.rank_mix,
+    `QuotaHall.basis_mono_slots, `QuotaHall.face_itemCarrier,
+    `QuotaHall.distribute_color_quotas, `SixthSanta.quota_from_configurations,
+    `SixthSanta.five_take_three, `SixthSanta.half_at_most_two, `SixthSanta.additive_rounding,
+    `SixthSanta.two_value_half, `SixthSanta.TightTwoValue.feasible_one,
+    `SixthSanta.TightTwoValue.attains_half, `SixthSanta.TightTwoValue.no_fractional_above_one,
+    `SixthSanta.TightTwoValue.no_more_than_half, `SixthSanta.two_value_exact_gap]
   let (modules, roots) ← match args with
     | [] => pure (#[{module := `TwoLargeCore}], originalRoots)
     | ["--two-value"] => pure (#[{module := `SantaClausChecks}], formalRoots)
+    | ["--projection-gap"] => pure (#[{module := `SantaTwoValueGapChecks}], projectionRoots)
     | ["--sixth"] | ["--sixth-stage"] => pure (#[{module := `SixthLeanChecks}], sixthRoots)
-    | _ => throw <| IO.userError "用法为 KernelAudit，可加 --two-value 或 --sixth"
+    | _ => throw <| IO.userError "用法为 KernelAudit，可加 --two-value、--sixth 或 --projection-gap"
   withImportModules modules {} fun env => do
     let decls ← closure env roots
     IO.println s!"内核重放传递依赖常量数 {decls.size}"

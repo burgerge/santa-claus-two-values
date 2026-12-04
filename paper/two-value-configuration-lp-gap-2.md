@@ -156,4 +156,4 @@ $`\sum_{i:g\notin V_i}\sqrt{w_i}e_i`$ 作外乘，最后投影到相同输出坐
 
 配置 LP 来自 Bansal–Sviridenko。同调的彩色 Hall 判据由 Aharoni、Berger 与 Meshulam 给出。本文的上界来自第 2–3 节对名单可分配复形的逐物品投影估计。下界沿用 Feige 的伴随组。Chan、Tang 与 Wu 也给出两值间隙二的下界。Haxell–Szabó 研究同一个两值模型，其定理 7.2 的五件情形给出两件保证。Boehmer–Huang 的 $`3.4`$ 上界覆盖任意正价值的一般受限模型。 [Bansal–Sviridenko](https://doi.org/10.1145/1132516.1132522) · [Aharoni–Berger–Meshulam，命题 5.1](https://arxiv.org/abs/math/0312482) · [Feige](https://www.wisdom.weizmann.ac.il/~feige/mypapers/santaclaus.pdf#page=5) · [Chan–Tang–Wu](https://doi.org/10.4230/LIPIcs.ISAAC.2016.23) · [Haxell–Szabó](https://link.springer.com/article/10.1007/s00493-025-00141-7) · [Boehmer–Huang](https://arxiv.org/abs/2611.15392v1)
 
-全参数结论的验证材料是本文的数学证明和仓库内的有理数回归测试。Lean 4 内核复核的公开定理覆盖此前三分之一和六分之一两个参数。 [复核记录](../VERIFICATION.md)
+全参数精确间隙二和一般五取三都已通过 Lean 4 内核重放。逐物品投影、真实物品还原和达到间隙二的四人紧例列入同一审计。第 7 节的多值区间推论和固定参数的 5/3 紧例见本文。 [逐物品投影](../RealItemProjection.lean) · [复核记录](../VERIFICATION.md)
